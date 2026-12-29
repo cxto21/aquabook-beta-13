@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aqua Book — Split Inspector Pro · beta-13</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui;background:#06333B;color:#06333B;height:100vh;overflow:hidden}
+:root{--deep:#06333B;--mid:#0A5563;--aqua:#14B8A6;--ivory:#FBFAF6}
+button{font:inherit;cursor:pointer}input,textarea,select{font:inherit}
+.top{height:54px;display:flex;align-items:center;gap:14px;padding:0 14px;background:#05262d;color:var(--ivory);border-bottom:1px solid #ffffff22}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-size:21px}.logo small{font-family:Inter;font-size:10px;letter-spacing:.16em;color:#8fe8db}
+.crumb{font-size:12px;color:#c7e8e3}.crumb b{color:#fff}.sp{flex:1}
+.pill{border:1px solid #ffffff33;background:#ffffff10;color:#fff;border-radius:99px;padding:6px 10px;font-size:12px}.pill.on{background:var(--aqua);color:#04262c;border-color:var(--aqua);font-weight:700}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--aqua);display:grid;place-items:center;font-weight:800;font-size:12px;color:#04262c}
+.layout{display:grid;grid-template-columns:250px 1fr 340px;height:calc(100vh - 54px)}
+aside{background:#0a3d47;color:#dff3f0;padding:14px;overflow:auto}
+h4{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7fd8cc;margin:16px 0 8px}
+.org{display:flex;gap:9px;align-items:center;padding:9px;border-radius:10px}.org.active{background:#ffffff14}.org i{width:28px;height:28px;border-radius:8px;background:var(--aqua);color:#04262c;display:grid;place-items:center;font-style:normal;font-weight:800}
+.org small{display:block;color:#9fcac4;font-size:11px}
+.tree button{display:block;width:100%;text-align:left;background:none;border:0;color:#dff3f0;padding:7px 9px;border-radius:8px;font-size:13px}
+.tree button:hover{background:#ffffff12}.tree button.on{background:var(--ivory);color:var(--deep);font-weight:700}
+.tree .l2{padding-left:24px;font-size:12px;color:#bfe3de}.tree .l2.on{color:var(--deep)}
+.badge{float:right;background:var(--aqua);color:#04262c;border-radius:99px;padding:1px 7px;font-size:11px;font-weight:800}
+main{background:#e9efec;overflow:auto;padding:22px}
+.toolbar{max-width:780px;margin:0 auto 12px;display:flex;gap:8px;align-items:center;font-size:12px;color:#527078}
+.toolbar button{border:1px solid #cbdad6;background:#fff;border-radius:8px;padding:6px 10px}
+.sheet{max-width:780px;margin:auto;background:var(--ivory);min-height:calc(100vh - 150px);border-radius:6px;box-shadow:0 18px 50px #06333b33;padding:52px 60px;position:relative}
+.sheet:before{content:"";position:absolute;left:34px;top:0;bottom:0;width:1px;background:#14b8a633}
+.kicker{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.14em;color:var(--mid)}
+h1{font-family:Fraunces,serif;font-size:46px;line-height:1.02;margin:10px 0}
+.lede{font-size:18px;line-height:1.6;color:#33545c}
+.synced{background:#14b8a61c;border:1px dashed #14b8a6;border-radius:8px;padding:2px 7px;cursor:pointer}
+.synced:hover{background:#14b8a633}.synced:after{content:" $";font-family:"JetBrains Mono";font-size:11px;color:var(--mid);font-weight:700}
+h2{font-family:Fraunces,serif;margin-top:34px}p{line-height:1.7;color:#33545c}
+.callout{border-left:4px solid var(--aqua);background:#eefaf7;padding:14px 16px;border-radius:0 12px 12px 0}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}.meta div{border:1px solid #e2e8e3;border-radius:12px;padding:12px}.meta b{font-size:20px}.meta span{display:block;font-size:11px;color:#71868c}
+.inspector{background:var(--ivory);border-left:1px solid #d9e4e0;overflow:auto}
+.tabs{display:flex;position:sticky;top:0;background:var(--ivory);border-bottom:1px solid #e0e8e4;z-index:2}
+.tabs button{flex:1;border:0;background:none;padding:13px 4px;font-size:12px;font-weight:700;color:#71868c;border-bottom:3px solid transparent}
+.tabs button.on{color:var(--deep);border-color:var(--aqua)}
+.panel{padding:16px}.panel[hidden]{display:none}
+.card{border:1px solid #e0e8e4;border-radius:14px;padding:14px;margin-bottom:12px;background:#fff}
+.card.sel{border-color:var(--aqua);box-shadow:0 0 0 3px #14b8a622}
+.card h3{margin:4px 0;font-size:15px}.card p{font-size:13px;margin:6px 0}
+.tag{font-family:"JetBrains Mono";font-size:10px;color:var(--mid);background:#e6f6f3;padding:3px 7px;border-radius:99px}
+textarea,input[type=text]{width:100%;border:1px solid #cfddd9;border-radius:10px;padding:10px;background:#fff}
+.primary{background:var(--deep);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:700}.aqua{background:var(--aqua);color:#04262c;border:0;border-radius:10px;padding:9px 13px;font-weight:800}
+.ghost{background:#fff;border:1px solid #cfddd9;border-radius:10px;padding:9px 13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.muted{color:#71868c;font-size:12px}.ok{color:#0a7a6d;font-weight:800}.no{color:#b42318;font-weight:800}
+.diff{background:#f3f7f5;border-radius:10px;padding:10px;font-size:12px;line-height:1.6}.del{text-decoration:line-through;color:#b42318}.add{color:#0a7a6d;font-weight:600}
+.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,80px);background:var(--deep);color:#fff;padding:12px 18px;border-radius:99px;transition:.3s;z-index:9;font-size:13px}.toast.show{transform:translate(-50%,0)}
+@media(max-width:1050px){.layout{grid-template-columns:200px 1fr}.inspector{display:none}}
+</style></head><body>
+<header class="top">
+ <div class="logo"><svg width="36" height="30" viewBox="0 0 48 38" fill="none" aria-label="Aqua Book logo"><path d="M24 8C19 4 12 3 4 5v27c8-2 15-1 20 3 5-4 12-5 20-3V5c-8-2-15-1-20 3Z" fill="#FBFAF6"/><path d="M24 8v27" stroke="#0A5563" stroke-width="2"/><path d="M24 4c3 4 5 6.5 5 9a5 5 0 1 1-10 0c0-2.5 2-5 5-9Z" fill="#14B8A6"/></svg><span>Aqua Book<br><small>SPLIT INSPECTOR PRO</small></span></div>
+ <div class="crumb">Workstation <b>/</b> <b id="crumbProject">Orange Yachts</b> <b>/</b> <span id="crumbNode">Cover</span></div><div class="sp"></div>
+ <button class="pill on" onclick="toast('Book view — two-page spread at 100%')">Book</button><button class="pill" onclick="toast('Deck view generated from synced artifacts')">Deck</button><button class="pill" onclick="toast('Website preview generated from this book')">Site</button>
+ <span class="pill">● Agent Wally online</span><div class="avatar">OQ</div>
+</header>
+<div class="layout">
+ <aside>
+  <h4>Organizations</h4>
+  <div class="org active"><i>W</i><div>Workstation<small>3 projects · 12 members</small></div></div>
+  <div class="org"><i style="background:#FBFAF6">O</i><div>Orange County<small>2 projects · guest</small></div></div>
+  <h4>Projects</h4>
+  <div class="tree" id="projects"></div>
+  <h4>Book tree</h4><div class="tree" id="tree"></div>
+  <h4>Synced artifacts $</h4><div class="tree" id="artifactNav"></div>
+ </aside>
+ <main>
+  <div class="toolbar"><span id="route">/ orange-yachts / cover</span><span class="sp"></span><button onclick="step(-1)">← Prev sheet</button><button onclick="step(1)">Next sheet →</button><button onclick="toast('Zoom 110% — sheet reflowed, text stays HTML')">110%</button></div>
+  <article class="sheet" id="sheet"></article>
+ </main>
+ <section class="inspector">
+  <div class="tabs"><button class="on" data-tab="artifacts">Artifacts $</button><button data-tab="proposals">Waiting for you <span class="badge" id="waitCount"></span></button><button data-tab="activity">Activity</button></div>
+  <div class="panel" id="panel-artifacts"></div>
+  <div class="panel" id="panel-proposals" hidden></div>
+  <div class="panel" id="panel-activity" hidden></div>
+ </section>
+</div><div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const artifacts={
+ pitch:{label:"$one_sentence_pitch",value:"Luxury yacht days in Orange County, booked in one message.",uses:14},
+ title:{label:"$project_title",value:"Orange Yachts",uses:22},
+ cta:{label:"$primary_cta",value:"DM “VOYAGE” to reserve your date",uses:9},
+ price:{label:"$starting_price",value:"From $1,450 / 4 hours",uses:6}
+};
+const nodes=[
+ {id:"cover",route:"cover",title:"Cover",kicker:"# PROJECT · SHEET 01",body:`<h1><span class="synced" data-art="title" onclick="selectArtifact('title')"></span></h1><p class="lede"><span class="synced" data-art="pitch" onclick="selectArtifact('pitch')"></span></p><div class="meta"><div><b>8</b><span>pillars</span></div><div><b>42</b><span>nodes</span></div><div><b id="metaWait"></b><span>waiting for you</span></div></div><div class="callout"><b>One source of truth.</b><p>Click any dashed $ artifact. Edit it once in the Inspector — the cover, deck, site and every sheet update together.</p></div><h2>Start here</h2><p><span class="synced" data-art="cta" onclick="selectArtifact('cta')"></span> · <span class="synced" data-art="price" onclick="selectArtifact('price')"></span></p>`},
+ {id:"offer",route:"offer / charters",title:"Offer & Charters",kicker:"## OFFER · SHEET 07",body:`<h1>Offer</h1><p class="lede"><span class="synced" data-art="pitch" onclick="selectArtifact('pitch')"></span></p><h2>Half-day charter</h2><p><span class="synced" data-art="price" onclick="selectArtifact('price')"></span>, captain and fuel included. Sunset slots Friday–Sunday.</p><div class="callout"><span class="synced" data-art="cta" onclick="selectArtifact('cta')"></span></div>`},
+ {id:"brand",route:"brand / voice",title:"Brand & Voice",kicker:"## BRAND · SHEET 12",body:`<h1>Brand voice</h1><p class="lede">Dark luxury at sunset. Orange leads, type is large and bold, never small print.</p><h2>Signature line</h2><p>“<span class="synced" data-art="pitch" onclick="selectArtifact('pitch')"></span>”</p><p>Used on the cover, Instagram bio, LinkedIn banner and pitch deck — all from <b>$one_sentence_pitch</b>.</p>`},
+ {id:"ops",route:"operations / leads",title:"Operations",kicker:"## OPERATIONS · SHEET 19",body:`<h1>Operations</h1><p class="lede">Every DM becomes a tracked lead. Agents draft; humans approve anything customer-facing.</p><div class="meta"><div><b>18</b><span>open leads</span></div><div><b>4.9★</b><span>guest rating</span></div><div><b>92%</b><span>reply &lt; 1h</span></div></div><p><span class="synced" data-art="cta" onclick="selectArtifact('cta')"></span></p>`},
+ {id:"roadmap",route:"roadmap / q1",title:"Roadmap Q1",kicker:"## ROADMAP · SHEET 26",body:`<h1>Roadmap</h1><p class="lede">Enter Orange County with three partner marinas, then reselling and nautical marketing.</p><h2>Milestones</h2><p>✓ Brand pack shipped<br>✓ Lead tracker live<br>○ First 10 charters<br>○ Marina partnerships signed</p>`}
+];
+let cur=0,selArt="pitch";
+let proposals=[
+ {id:1,agent:"Wally",title:"Tighten the pitch for Instagram bio",node:"Brand / Voice",why:"Bio truncates at 150 chars; current pitch + CTA overflow on mobile.",diff:`<span class="del">Luxury yacht days in Orange County, booked in one message.</span><br><span class="add">Orange County yacht days — one DM to book. 🌅</span>`,status:"waiting"},
+ {id:2,agent:"Wally",title:"Add sunset premium to pricing node",node:"Offer / Charters",why:"Sunset slots sold out 3 weekends in a row; demand signal is strong.",diff:`<span class="add">+ Sunset premium +15% Fri–Sun, shown next to $starting_price</span>`,status:"waiting"},
+ {id:3,agent:"Scout",title:"New node: Marina partners",node:"Roadmap / Q1",why:"Found 3 marinas with charter programs accepting partners.",diff:`<span class="add">+ ### Marina partners (3 candidates, contacts attached)</span>`,status:"waiting"}
+];
+let activity=["Wally synced $one_sentence_pitch to 14 places · 09:41","You approved “Lead tracker node” · yesterday","Scout added 3 marina sources · yesterday"];
+const projects=["Orange Yachts","AgentDataRoom","Harbor CRM"];
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+function syncAll(){document.querySelectorAll("[data-art]").forEach(el=>el.textContent=artifacts[el.dataset.art].value);
+ document.querySelectorAll("[data-art-preview]").forEach(el=>el.textContent=artifacts[el.dataset.artPreview].value)}
+function renderTree(){$("#tree").innerHTML=nodes.map((n,i)=>`<button class="${i===cur?'on':''}" onclick="go(${i})">${i===0?'#':'##'} ${n.title}</button>`).join("");
+ $("#projects").innerHTML=projects.map((p,i)=>`<button class="${i===0?'on':''}" onclick="switchProject('${p}')">${i===0?'▾':'▸'} ${p}</button>`).join("");
+ $("#artifactNav").innerHTML=Object.entries(artifacts).map(([k,a])=>`<button class="l2 ${k===selArt?'on':''}" onclick="selectArtifact('${k}')">${a.label} <span class="badge">${a.uses}</span></button>`).join("")}
+function go(i){cur=Math.max(0,Math.min(nodes.length-1,i));const n=nodes[cur];
+ $("#sheet").innerHTML=`<div class="kicker">${n.kicker}</div>${n.body}<p class="muted" style="margin-top:40px">Aqua Book · ${n.route} · edited by humans + agents · <span data-art-preview="title"></span></p>`;
+ $("#crumbNode").textContent=n.title;$("#route").textContent="/ orange-yachts / "+n.route;
+ const mw=$("#metaWait");if(mw)mw.textContent=proposals.filter(p=>p.status==="waiting").length;
+ renderTree();syncAll()}
+function step(d){go(cur+d)}
+function switchProject(p){$("#crumbProject").textContent=p;toast("Switched project book → "+p+" (mock data stays Orange Yachts)")}
+function selectArtifact(k){selArt=k;switchTab("artifacts");renderArtifacts();renderTree()}
+function renderArtifacts(){$("#panel-artifacts").innerHTML=`<p class="muted">Edit once. Every <b>$</b> occurrence in the book, deck and site updates instantly.</p>`+
+ Object.entries(artifacts).map(([k,a])=>`<div class="card ${k===selArt?'sel':''}" onclick="selArt='${k}';renderArtifacts();renderTree()">
+ <span class="tag">${a.label}</span> <span class="muted">used in ${a.uses} places</span>
+ <p><b data-art-preview="${k}"></b></p>
+ ${k===selArt?`<textarea id="artEdit" rows="3">${a.value}</textarea><div class="row" style="margin-top:8px"><button class="aqua" onclick="event.stopPropagation();saveArtifact('${k}')">Save & propagate</button><button class="ghost" onclick="event.stopPropagation();toast('History: 4 versions, last by Wally')">History</button></div>`:`<button class="ghost">Select to edit</button>`}
+ </div>`).join("");syncAll()}
+function saveArtifact(k){const v=$("#artEdit").value.trim();if(!v)return toast("Artifact cannot be empty");
+ artifacts[k].value=v;syncAll();activity.unshift(`You edited ${artifacts[k].label} → propagated to ${artifacts[k].uses} places · now`);renderActivity();
+ toast(`✓ ${artifacts[k].label} updated in ${artifacts[k].uses} places`)}
+function renderProposals(){const w=proposals.filter(p=>p.status==="waiting").length;$("#waitCount").textContent=w;
+ $("#panel-proposals").innerHTML=`<h3 style="margin:0 0 4px">Waiting for you</h3><p class="muted">Agents propose. Nothing ships without your approval.</p>`+
+ proposals.map(p=>`<div class="card"><span class="tag">${p.agent}</span> <span class="muted">${p.node}</span><h3>${p.title}</h3><p>${p.why}</p><div class="diff">${p.diff}</div>
+ ${p.status==="waiting"?`<div class="row" style="margin-top:10px"><button class="aqua" onclick="decide(${p.id},'approved')">Approve & apply</button><button class="ghost" onclick="decide(${p.id},'rejected')">Reject</button></div>`
+ :`<p class="${p.status==='approved'?'ok':'no'}">${p.status==='approved'?'✓ Approved — applied to the book':'✕ Rejected — agent notified with your decision'}</p>`}</div>`).join("")}
+function decide(id,s){const p=proposals.find(x=>x.id===id);p.status=s;
+ if(s==="approved"&&id===1){artifacts.pitch.value="Orange County yacht days — one DM to book. 🌅";syncAll();renderArtifacts()}
+ activity.unshift(`You ${s} “${p.title}” · now`);renderProposals();renderActivity();go(cur);
+ toast(s==="approved"?"✓ Approved — change is live in the book":"Proposal rejected")}
+function renderActivity(){$("#panel-activity").innerHTML=activity.map(a=>`<div class="card"><p>${a}</p></div>`).join("")}
+function switchTab(t){document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+ ["artifacts","proposals","activity"].forEach(x=>$("#panel-"+x).hidden=x!==t)}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+document.addEventListener("keydown",e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;
+ if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+go(0);renderArtifacts();renderProposals();renderActivity();
+</script></body></html>
